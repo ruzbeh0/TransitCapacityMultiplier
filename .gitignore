@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Share the standard mod publish profiles; keep per-user publish state ignored.
+!TransitCapacityMultiplier/Properties/PublishProfiles/*.pubxml

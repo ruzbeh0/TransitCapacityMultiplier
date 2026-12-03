@@ -3,6 +3,7 @@ using Colossal.Logging;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
+using Unity.Entities;
 
 namespace TransitCapacityMultiplier
 {
@@ -25,12 +26,14 @@ namespace TransitCapacityMultiplier
             AssetDatabase.global.LoadSettings(nameof(TransitCapacityMultiplier), m_Setting, new Setting(this));
 
             updateSystem.UpdateAfter<TransitMultiplierSystem>(SystemUpdatePhase.PrefabUpdate);
-            updateSystem.UpdateBefore<TransitMultiplierSystem>(SystemUpdatePhase.PrefabReferences);
         }
 
         public void OnDispose()
         {
             log.Info(nameof(OnDispose));
+            var world = World.DefaultGameObjectInjectionWorld;
+            if (world != null && world.IsCreated)
+                world.GetExistingSystemManaged<TransitMultiplierSystem>()?.RestoreCapacities();
             if (m_Setting != null)
             {
                 m_Setting.UnregisterInOptionsUI();

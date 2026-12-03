@@ -20,7 +20,7 @@ Transit Capacity Multiplier adjusts how many passengers transit vehicles can car
 ## Mod metadata
 
 - **Mod ID:** 80403
-- **Current version:** 0.2.2
-- **Game version target:** 1.3.*
+- **Current version:** 0.3
+- **Game version target:** 1.7.*
 - **Forum:** [Transit Capacity Multiplier thread](https://forum.paradoxplaza.com/forum/threads/transit-capacity-multiplier-mod.1675030/)
 - **GitHub:** [github.com/ruzbeh0/TransitCapacityMultiplier](https://github.com/ruzbeh0/TransitCapacityMultiplier)

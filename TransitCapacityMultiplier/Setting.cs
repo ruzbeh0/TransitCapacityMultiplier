@@ -37,8 +37,9 @@ namespace TransitCapacityMultiplier
         public override void Apply()
         {
             base.Apply();
-            var system = World.DefaultGameObjectInjectionWorld.GetExistingSystemManaged<TransitMultiplierSystem>();
-            system.Enabled = true;
+            var world = World.DefaultGameObjectInjectionWorld;
+            if (world != null && world.IsCreated)
+                world.GetExistingSystemManaged<TransitMultiplierSystem>()?.RequestRefresh();
         }
 
         [SettingsUISlider(min = 0.1f, max = 5f, step = 0.1f, scalarMultiplier = 1, unit = Unit.kFloatSingleFraction)]
